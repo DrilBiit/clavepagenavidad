@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0e0b18"/>
+      <stop offset="50%" stop-color="#1f143b"/>
+      <stop offset="100%" stop-color="#120d1d"/>
+    </linearGradient>
+    <linearGradient id="ring3" x1="250" y1="110" x2="550" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9d4eff"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg3)"/>
+  <!-- Kinetic motion geometry -->
+  <circle cx="400" cy="260" r="145" stroke="url(#ring3)" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 10"/>
+  <circle cx="400" cy="260" r="96" fill="#9d4eff" fill-opacity="0.14" stroke="#9d4eff" stroke-width="2.5"/>
+  <rect x="330" y="205" width="140" height="110" rx="20" transform="rotate(-12 400 260)" fill="#12101c" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.5"/>
+  <circle cx="496" cy="176" r="16" fill="#facc15"/>
+  <circle cx="298" cy="342" r="10" fill="#9d4eff"/>
+</svg>

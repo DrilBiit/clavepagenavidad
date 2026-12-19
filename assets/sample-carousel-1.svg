@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="520" x2="800" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b0912"/>
+      <stop offset="60%" stop-color="#1a1230"/>
+      <stop offset="100%" stop-color="#2c1654"/>
+    </linearGradient>
+    <radialGradient id="orb2" cx="0.28" cy="0.35" r="0.45">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg2)"/>
+  <rect width="800" height="520" fill="url(#orb2)"/>
+  <!-- Stacked carousel slides geometry -->
+  <rect x="170" y="128" width="210" height="264" rx="22" fill="#12101c" fill-opacity="0.6" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+  <rect x="295" y="108" width="210" height="284" rx="24" fill="#161224" fill-opacity="0.92" stroke="#9d4eff" stroke-opacity="0.55" stroke-width="2"/>
+  <rect x="420" y="128" width="210" height="264" rx="22" fill="#12101c" fill-opacity="0.6" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+  <circle cx="335" cy="152" r="14" fill="#facc15" fill-opacity="0.9"/>
+  <rect x="321" y="190" width="152" height="16" rx="8" fill="#f7f6fa" fill-opacity="0.85"/>
+  <rect x="321" y="218" width="118" height="12" rx="6" fill="#f7f6fa" fill-opacity="0.3"/>
+  <rect x="321" y="256" width="158" height="92" rx="14" fill="#9d4eff" fill-opacity="0.18" stroke="#9d4eff" stroke-opacity="0.35"/>
+</svg>

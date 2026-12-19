@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="800" y1="0" x2="0" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1c1133"/>
+      <stop offset="55%" stop-color="#12101c"/>
+      <stop offset="100%" stop-color="#0b0912"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg4)"/>
+  <!-- Audio waveform minimal geometry -->
+  <rect x="170" y="130" width="460" height="260" rx="28" fill="#12101c" fill-opacity="0.8" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5"/>
+  <rect x="218" y="242" width="14" height="36" rx="7" fill="#7c3aed"/>
+  <rect x="250" y="210" width="14" height="100" rx="7" fill="#9d4eff"/>
+  <rect x="282" y="182" width="14" height="156" rx="7" fill="#9d4eff"/>
+  <rect x="314" y="220" width="14" height="80" rx="7" fill="#c084fc"/>
+  <rect x="346" y="168" width="14" height="184" rx="7" fill="#facc15"/>
+  <rect x="378" y="196" width="14" height="128" rx="7" fill="#9d4eff"/>
+  <rect x="410" y="176" width="14" height="168" rx="7" fill="#9d4eff"/>
+  <rect x="442" y="224" width="14" height="72" rx="7" fill="#7c3aed"/>
+  <rect x="474" y="192" width="14" height="136" rx="7" fill="#c084fc"/>
+  <rect x="506" y="214" width="14" height="92" rx="7" fill="#9d4eff"/>
+  <rect x="538" y="236" width="14" height="48" rx="7" fill="#7c3aed"/>
+  <rect x="570" y="246" width="14" height="28" rx="7" fill="#7c3aed" fill-opacity="0.6"/>
+</svg>
