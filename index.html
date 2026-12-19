@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLAVE — Agencia Creativa de Contenido Visual</title>
+  <meta name="description" content="Edición de video, reels, carruseles estratégicos, podcasts, identidad de marca y Meta Ads para crecimiento en redes sociales." />
+  <meta name="theme-color" content="#0D0B16" />
+
+  <!-- Favicon: nuevo isotipo modular CLAVE -->
+  <link rel="icon" type="image/svg+xml" href="assets/logotipo.svg" />
+
+  <!-- Google Fonts: Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="navidad.css" />
+
+  <!-- GSAP (CDN sin build obligatorio) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+
+  <!-- Diccionario i18n, lógica principal y atmósfera navideña -->
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="navidad.js" defer></script>
+</head>
+<body class="theme-navidad">
+  <!-- =========================================================
+       VENTANA DE BIENVENIDA / SELECCIÓN DE PAÍS (COUNTRY GATE)
+  ========================================================== -->
+  <div class="country-gate" id="country-gate" role="dialog" aria-modal="true" aria-labelledby="country-gate-title" aria-hidden="true">
+    <div class="country-gate__card glass-card">
+      <div class="country-gate__logo">
+        <img src="assets/logotipo.svg" alt="CLAVE" width="52" height="46" />
+        <span class="brand-name">CLAVE</span>
+      </div>
+
+      <h2 class="country-gate__title" id="country-gate-title" data-i18n="countryGate.title">
+        ¿Desde dónde nos visitas?
+      </h2>
+      <p class="country-gate__desc" data-i18n="countryGate.subtitle">
+        Personalizamos tu experiencia en CLAVE según tu región.
+      </p>
+
+      <div class="country-gate__field">
+        <label for="country-select" class="country-gate__label mono" data-i18n="countryGate.selectLabel">
+          TU PAÍS O REGIÓN
+        </label>
+        <div class="select-wrap">
+          <select id="country-select" class="country-select">
+            <option value="AR" data-i18n="countryGate.options.AR">Argentina</option>
+            <option value="MX" data-i18n="countryGate.options.MX">México</option>
+            <option value="CO" data-i18n="countryGate.options.CO">Colombia</option>
+            <option value="CL" data-i18n="countryGate.options.CL">Chile</option>
+            <option value="ES" data-i18n="countryGate.options.ES">España</option>
+            <option value="US" data-i18n="countryGate.options.US">Estados Unidos</option>
+            <option value="OTHER" data-i18n="countryGate.options.OTHER">Otro país</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full magnetic" id="country-gate-enter" data-i18n="countryGate.cta">
+        Entrar a CLAVE
+      </button>
+    </div>
+  </div>
+
+  <!-- Fondo ambiental global sutil -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+  </div>
+
+  <!-- Partículas festivas livianas (navidad.js) -->
+  <canvas id="navidad-particles" class="navidad-particles" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       NAVBAR FLOTANTE TIPO PILL (LIQUID GLASS)
+  ========================================================== -->
+  <header class="navbar-wrap">
+    <nav class="navbar glass-pill" aria-label="Navegación principal">
+      <a href="#hero" class="brand" aria-label="CLAVE Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/logotipo.svg" alt="" width="30" height="26" />
+          <svg class="brand-xmas-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1.5L14.3 9.7L22.5 12L14.3 14.3L12 22.5L9.7 14.3L1.5 12L9.7 9.7L12 1.5Z" />
+          </svg>
+        </span>
+        <span class="brand-name">CLAVE</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#servicios" class="nav-link" data-i18n="nav.services">Servicios</a></li>
+        <li><a href="#trabajo" class="nav-link" data-i18n="nav.work">Trabajo</a></li>
+        <li><a href="#precios" class="nav-link" data-i18n="nav.pricing">Precios</a></li>
+        <li><a href="#presupuesto" class="nav-link" data-i18n="nav.quote">Presupuesto</a></li>
+        <li><a href="#proceso" class="nav-link" data-i18n="nav.process">Proceso</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Selector ES | EN -->
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <span class="lang-indicator" aria-hidden="true"></span>
+          <button type="button" class="lang-btn is-active" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a href="#presupuesto" class="btn btn-primary btn-sm magnetic hide-mobile nav-cta-gold" data-i18n="nav.cta">
+          Armar presupuesto
+        </a>
+
+        <!-- Botón hamburguesa móvil -->
+        <button type="button" class="hamburger" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Menú móvil -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__panel glass-card">
+      <ul class="mobile-drawer__links">
+        <li><a href="#servicios" class="mobile-nav-link" data-i18n="nav.services">Servicios</a></li>
+        <li><a href="#trabajo" class="mobile-nav-link" data-i18n="nav.work">Trabajo</a></li>
+        <li><a href="#precios" class="mobile-nav-link" data-i18n="nav.pricing">Precios</a></li>
+        <li><a href="#presupuesto" class="mobile-nav-link" data-i18n="nav.quote">Presupuesto</a></li>
+        <li><a href="#proceso" class="mobile-nav-link" data-i18n="nav.process">Proceso</a></li>
+      </ul>
+      <a href="#presupuesto" class="btn btn-primary btn-full mobile-nav-link" data-i18n="nav.cta">
+        Armar presupuesto
+      </a>
+    </div>
+  </div>
+
+  <main id="landing-main" class="landing-main">
+    <!-- =========================================================
+         HERO INTERACTIVO
+    ========================================================== -->
+    <section id="hero" class="hero section">
+      <div id="hero-canvas" class="hero-canvas" aria-hidden="true">
+        <div class="hero-orb hero-orb--1"></div>
+        <div class="hero-orb hero-orb--2"></div>
+        <div class="hero-orb hero-orb--3"></div>
+      </div>
+
+      <!-- Luces bokeh cálidas en las esquinas superiores del Hero -->
+      <div class="hero-bokeh-layer" aria-hidden="true">
+        <span class="hero-bokeh hero-bokeh--1"></span>
+        <span class="hero-bokeh hero-bokeh--2"></span>
+        <span class="hero-bokeh hero-bokeh--3"></span>
+        <span class="hero-bokeh hero-bokeh--4"></span>
+        <span class="hero-bokeh hero-bokeh--5"></span>
+        <span class="hero-bokeh hero-bokeh--6"></span>
+      </div>
+
+      <!-- Atmósfera navideña del Hero: ondas de luz líquida laterales + árbol geométrico wireframe -->
+      <div class="hero-xmas-layer" aria-hidden="true">
+        <!-- Onda líquida lateral izquierda -->
+        <svg class="hero-liquid-wave hero-liquid-wave--left" viewBox="0 0 420 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="xmasWaveLeftGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E5C158" stop-opacity="0" />
+              <stop offset="45%" stop-color="#FFC800" stop-opacity="0.22" />
+              <stop offset="80%" stop-color="#9D4EDD" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#9D4EDD" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="xmasWaveLeftViolet" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#9D4EDD" stop-opacity="0" />
+              <stop offset="40%" stop-color="#9D4EDD" stop-opacity="0.2" />
+              <stop offset="75%" stop-color="#E5C158" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#E5C158" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M-40 40 C 120 180, 15 360, 150 520 C 260 650, 90 780, -30 890" stroke="url(#xmasWaveLeftGold)" stroke-width="1.2" />
+          <path d="M-60 90 C 180 240, 55 410, 195 570 C 310 700, 130 810, -10 910" stroke="url(#xmasWaveLeftViolet)" stroke-width="1.1" />
+          <path d="M-20 -20 C 90 120, -10 290, 110 440 C 220 580, 60 720, -40 850" stroke="url(#xmasWaveLeftGold)" stroke-width="0.7" opacity="0.7" />
+        </svg>
+
+        <!-- Onda líquida lateral derecha -->
+        <svg class="hero-liquid-wave hero-liquid-wave--right" viewBox="0 0 420 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="xmasWaveRightGold" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E5C158" stop-opacity="0" />
+              <stop offset="45%" stop-color="#FFC800" stop-opacity="0.22" />
+              <stop offset="80%" stop-color="#9D4EDD" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#9D4EDD" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="xmasWaveRightViolet" x1="1" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#9D4EDD" stop-opacity="0" />
+              <stop offset="40%" stop-color="#9D4EDD" stop-opacity="0.2" />
+              <stop offset="75%" stop-color="#E5C158" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#E5C158" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M460 50 C 300 190, 405 370, 270 530 C 160 660, 330 790, 450 895" stroke="url(#xmasWaveRightGold)" stroke-width="1.2" />
+          <path d="M480 100 C 240 250, 365 420, 225 580 C 110 710, 290 820, 430 915" stroke="url(#xmasWaveRightViolet)" stroke-width="1.1" />
+          <path d="M440 -10 C 330 130, 430 300, 310 450 C 200 590, 360 730, 460 860" stroke="url(#xmasWaveRightGold)" stroke-width="0.7" opacity="0.7" />
+        </svg>
+
+        <!-- Árbol de Navidad geométrico ultra fino (wireframe) -->
+        <svg class="hero-xmas-tree" viewBox="0 0 420 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="treeGoldLine" x1="210" y1="30" x2="210" y2="500" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF0B8" stop-opacity="0.75" />
+              <stop offset="35%" stop-color="#FFC800" stop-opacity="0.52" />
+              <stop offset="75%" stop-color="#E5C158" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#9D4EDD" stop-opacity="0.1" />
+            </linearGradient>
+            <linearGradient id="treeGoldInner" x1="90" y1="120" x2="330" y2="480" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E5C158" stop-opacity="0.38" />
+              <stop offset="55%" stop-color="#FFC800" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#9D4EDD" stop-opacity="0.08" />
+            </linearGradient>
+            <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFC800" stop-opacity="0.65" />
+              <stop offset="40%" stop-color="#E5C158" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#E5C158" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="treeBaseGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#E5C158" stop-opacity="0.18" />
+              <stop offset="60%" stop-color="#9D4EDD" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="#0D0B16" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Halo base sutil -->
+          <ellipse cx="210" cy="466" rx="165" ry="26" fill="url(#treeBaseGlow)" />
+
+          <!-- Eje vertical central ultra fino -->
+          <line x1="210" y1="62" x2="210" y2="470" stroke="url(#treeGoldInner)" stroke-width="0.6" stroke-dasharray="3 5" />
+
+          <!-- Silueta geométrica exterior (wireframe) -->
+          <polygon points="210,74 134,218 286,218" stroke="url(#treeGoldLine)" stroke-width="0.85" />
+          <polygon points="210,148 92,334 328,334" stroke="url(#treeGoldLine)" stroke-width="0.8" />
+          <polygon points="210,236 52,456 368,456" stroke="url(#treeGoldLine)" stroke-width="0.85" />
+
+          <!-- Facetas y diagonales internas de precisión -->
+          <line x1="210" y1="74" x2="210" y2="218" stroke="url(#treeGoldInner)" stroke-width="0.7" />
+          <line x1="210" y1="74" x2="170" y2="218" stroke="url(#treeGoldInner)" stroke-width="0.55" />
+          <line x1="210" y1="74" x2="250" y2="218" stroke="url(#treeGoldInner)" stroke-width="0.55" />
+
+          <line x1="134" y1="218" x2="286" y2="218" stroke="url(#treeGoldLine)" stroke-width="0.65" opacity="0.65" />
+          <line x1="168" y1="154" x2="252" y2="154" stroke="url(#treeGoldInner)" stroke-width="0.55" />
+
+          <line x1="210" y1="148" x2="146" y2="334" stroke="url(#treeGoldInner)" stroke-width="0.55" />
+          <line x1="210" y1="148" x2="274" y2="334" stroke="url(#treeGoldInner)" stroke-width="0.55" />
+          <line x1="134" y1="218" x2="210" y2="334" stroke="url(#treeGoldInner)" stroke-width="0.5" />
+          <line x1="286" y1="218" x2="210" y2="334" stroke="url(#treeGoldInner)" stroke-width="0.5" />
+          <line x1="128" y1="278" x2="292" y2="278" stroke="url(#treeGoldInner)" stroke-width="0.5" stroke-dasharray="2 6" />
+
+          <line x1="210" y1="236" x2="122" y2="456" stroke="url(#treeGoldInner)" stroke-width="0.55" />
+          <line x1="210" y1="236" x2="298" y2="456" stroke="url(#treeGoldInner)" stroke-width="0.55" />
+          <line x1="92" y1="334" x2="210" y2="456" stroke="url(#treeGoldInner)" stroke-width="0.5" />
+          <line x1="328" y1="334" x2="210" y2="456" stroke="url(#treeGoldInner)" stroke-width="0.5" />
+          <line x1="100" y1="392" x2="320" y2="392" stroke="url(#treeGoldInner)" stroke-width="0.5" stroke-dasharray="2 7" />
+
+          <!-- Diagonales en los extremos del wireframe -->
+          <line x1="134" y1="218" x2="92" y2="334" stroke="url(#treeGoldLine)" stroke-width="0.5" opacity="0.55" />
+          <line x1="286" y1="218" x2="328" y2="334" stroke="url(#treeGoldLine)" stroke-width="0.5" opacity="0.55" />
+          <line x1="92" y1="334" x2="52" y2="456" stroke="url(#treeGoldLine)" stroke-width="0.5" opacity="0.45" />
+          <line x1="328" y1="334" x2="368" y2="456" stroke="url(#treeGoldLine)" stroke-width="0.5" opacity="0.45" />
+
+          <!-- Elipse sutil de base geométrica -->
+          <ellipse cx="210" cy="456" rx="158" ry="11" stroke="url(#treeGoldInner)" stroke-width="0.55" opacity="0.65" />
+
+          <!-- Tronco minimalista -->
+          <polygon points="196,456 224,456 220,492 200,492" stroke="url(#treeGoldInner)" stroke-width="0.65" opacity="0.55" />
+
+          <!-- Pequeños nodos luminosos en vértices -->
+          <circle cx="134" cy="218" r="1.8" fill="#E5C158" opacity="0.65" />
+          <circle cx="286" cy="218" r="1.8" fill="#E5C158" opacity="0.65" />
+          <circle cx="92" cy="334" r="1.9" fill="#FFC800" opacity="0.55" />
+          <circle cx="328" cy="334" r="1.9" fill="#FFC800" opacity="0.55" />
+          <circle cx="52" cy="456" r="1.6" fill="#E5C158" opacity="0.5" />
+          <circle cx="368" cy="456" r="1.6" fill="#E5C158" opacity="0.5" />
+          <circle cx="210" cy="218" r="1.6" fill="#FFF0B8" opacity="0.65" />
+          <circle cx="210" cy="334" r="1.6" fill="#E5C158" opacity="0.55" />
+          <circle cx="210" cy="456" r="1.5" fill="#E5C158" opacity="0.5" />
+
+          <!-- Estrella minimalista en la punta -->
+          <g class="hero-xmas-star">
+            <circle cx="210" cy="54" r="34" fill="url(#starHalo)" />
+            <path d="M210 26 L213.6 50.4 L238 54 L213.6 57.6 L210 82 L206.4 57.6 L182 54 L206.4 50.4 Z" fill="#FFF0B8" fill-opacity="0.9" stroke="#FFC800" stroke-width="0.6" />
+            <path d="M210 38 L211.8 52.2 L226 54 L211.8 55.8 L210 70 L208.2 55.8 L194 54 L208.2 52.2 Z" fill="#FFFFFF" fill-opacity="0.95" />
+            <line x1="196" y1="40" x2="224" y2="68" stroke="#E5C158" stroke-width="0.55" opacity="0.55" />
+            <line x1="224" y1="40" x2="196" y2="68" stroke="#E5C158" stroke-width="0.55" opacity="0.55" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badges-row reveal-hero">
+          <div class="hero-holiday-badge">
+            <svg class="hero-holiday-badge__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+            </svg>
+            <span class="mono" data-i18n="hero.holidayBadge">Edición Especial de Fiestas</span>
+          </div>
+          <div class="hero-badge glass-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="mono" data-i18n="hero.badge">CLAVE · ESTUDIO DE CONTENIDO CREATIVO</span>
+          </div>
+        </div>
+
+        <h1 class="hero-title reveal-hero" data-i18n="hero.title">
+          Contenido visual que convierte <span class="text-gradient">atención en crecimiento.</span>
+        </h1>
+
+        <p class="hero-subtitle reveal-hero" data-i18n="hero.subtitle">
+          Editamos reels con motion graphics integrados, carruseles estratégicos, podcasts, identidad de marca y campañas de Meta Ads diseñadas para escalar.
+        </p>
+
+        <div class="hero-ctas reveal-hero">
+          <a href="#presupuesto" class="btn btn-primary btn-lg magnetic" data-i18n="hero.ctaPrimary">
+            Armar presupuesto
+          </a>
+          <a href="#precios" class="btn btn-glass btn-lg magnetic" data-i18n="hero.ctaSecondary">
+            Ver planes
+          </a>
+        </div>
+
+        <div class="hero-disciplines reveal-hero" aria-label="Disciplinas">
+          <span class="mono" data-i18n="disciplines.reels">Reels</span>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span class="mono" data-i18n="disciplines.carousels">Carruseles</span>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span class="mono" data-i18n="disciplines.podcasts">Podcasts</span>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span class="mono" data-i18n="disciplines.branding">Identidad de Marca</span>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span class="mono" data-i18n="disciplines.metaAds">Meta Ads</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SERVICIOS (BENTO GRID)
+    ========================================================== -->
+    <section id="servicios" class="section">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="section-tag mono" data-i18n="services.tag">01 / SERVICIOS</span>
+          <h2 class="section-title" data-i18n="services.title">Producción pensada para retener y escalar</h2>
+          <p class="section-desc" data-i18n="services.subtitle">
+            Cada servicio cumple un rol en tu ecosistema: captar atención, construir marca, profundizar y convertir con pauta.
+          </p>
+        </div>
+
+        <div class="services-bento">
+          <!-- Card 1: Reels (Wide) -->
+          <article class="bento-card bento-card--wide glass-card spotlight-card gs-reveal">
+            <div class="bento-card__top">
+              <div class="icon-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="4" y="3" width="16" height="18" rx="4"/>
+                  <path d="M10 9.5l5 2.5-5 2.5V9.5z" fill="currentColor" stroke="none"/>
+                </svg>
+              </div>
+              <span class="pill-tag mono" data-i18n="services.reels.tag">SHORT-FORM + MOTION</span>
+            </div>
+            <h3 class="bento-card__title" data-i18n="services.reels.title">Reels &amp; Short-Form Video</h3>
+            <p class="bento-card__desc" data-i18n="services.reels.desc">
+              Edición dinámica que ya incluye motion graphics integrados, subtítulos dinámicos, sound design inmersivo y ganchos visuales en los primeros 3 segundos.
+            </p>
+            <ul class="bento-card__list">
+              <li data-i18n="services.reels.b1">Motion graphics y tipografía kinetic incluidos</li>
+              <li data-i18n="services.reels.b2">Cortes de alta retención y diseño sonoro</li>
+              <li data-i18n="services.reels.b3">Adaptado a Reels, TikTok y Shorts</li>
+            </ul>
+          </article>
+
+          <!-- Card 2: Carruseles -->
+          <article class="bento-card glass-card spotlight-card gs-reveal">
+            <div class="bento-card__top">
+              <div class="icon-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="5" width="12" height="14" rx="2.5"/>
+                  <path d="M18 7v10M21 9v6"/>
+                </svg>
+              </div>
+              <span class="pill-tag mono" data-i18n="services.carousels.tag">CARRUSELES</span>
+            </div>
+            <h3 class="bento-card__title" data-i18n="services.carousels.title">Carruseles Estratégicos</h3>
+            <p class="bento-card__desc" data-i18n="services.carousels.desc">
+              Narrativa visual slide a slide pensada para guardados, compartidos y autoridad en Instagram y LinkedIn.
+            </p>
+            <ul class="bento-card__list">
+              <li data-i18n="services.carousels.b1">Estructura editorial de alto valor</li>
+              <li data-i18n="services.carousels.b2">Sistema gráfico coherente con tu marca</li>
+            </ul>
+          </article>
+
+          <!-- Card 3: Podcasts -->
+          <article class="bento-card bento-card--third glass-card spotlight-card gs-reveal">
+            <div class="bento-card__top">
+              <div class="icon-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 4a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V7a3 3 0 0 0-3-3z"/>
+                  <path d="M6 12a6 6 0 0 0 12 0M12 18v3M9 21h6"/>
+                </svg>
+              </div>
+              <span class="pill-tag mono" data-i18n="services.podcasts.tag">AUDIO &amp; VIDEO</span>
+            </div>
+            <h3 class="bento-card__title" data-i18n="services.podcasts.title">Edición de Podcasts</h3>
+            <p class="bento-card__desc" data-i18n="services.podcasts.desc">
+              Montaje multicámara fluido, limpieza y masterización de audio profesional, listo para publicar en YouTube y Spotify.
+            </p>
+            <ul class="bento-card__list">
+              <li data-i18n="services.podcasts.b1">Episodios completos multicámara</li>
+              <li data-i18n="services.podcasts.b2">Limpieza vocal y ecualización</li>
+            </ul>
+          </article>
+
+          <!-- Card 4: Identidad de Marca -->
+          <article class="bento-card bento-card--third glass-card spotlight-card gs-reveal">
+            <div class="bento-card__top">
+              <div class="icon-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </div>
+              <span class="pill-tag mono" data-i18n="services.branding.tag">BRANDING</span>
+            </div>
+            <h3 class="bento-card__title" data-i18n="services.branding.title">Identidad de Marca</h3>
+            <p class="bento-card__desc" data-i18n="services.branding.desc">
+              Construcción de logotipo, paleta cromática, tipografías y guía visual base para que tu marca sea reconocible al instante.
+            </p>
+            <ul class="bento-card__list">
+              <li data-i18n="services.branding.b1">Logotipo y sistema cromático</li>
+              <li data-i18n="services.branding.b2">Tipografías y guía visual base</li>
+            </ul>
+          </article>
+
+          <!-- Card 5: Meta Ads -->
+          <article class="bento-card bento-card--third glass-card spotlight-card gs-reveal">
+            <div class="bento-card__top">
+              <div class="icon-badge icon-badge--accent">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M3 17l6-6 4 4 8-8"/>
+                  <path d="M17 7h4v4"/>
+                </svg>
+              </div>
+              <span class="pill-tag pill-tag--yellow mono" data-i18n="services.metaAds.tag">PERFORMANCE</span>
+            </div>
+            <h3 class="bento-card__title" data-i18n="services.metaAds.title">Meta Ads</h3>
+            <p class="bento-card__desc" data-i18n="services.metaAds.desc">
+              Configuración, segmentación y optimización mensual de campañas en Instagram y Facebook Ads orientadas a mensajes, leads y ventas (pauta no incluida).
+            </p>
+            <ul class="bento-card__list">
+              <li data-i18n="services.metaAds.b1">Campañas orientadas a mensajes, leads y ventas</li>
+              <li data-i18n="services.metaAds.b2">Optimización mensual continua</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MUESTRAS / PORTFOLIO
+    ========================================================== -->
+    <section id="trabajo" class="section">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="section-tag mono" data-i18n="portfolio.tag">02 / TRABAJO</span>
+          <h2 class="section-title" data-i18n="portfolio.title">Muestras de formatos</h2>
+          <p class="section-desc" data-i18n="portfolio.subtitle">
+            Explora cada disciplina y descubre ejemplos reales de nuestro trabajo.
+          </p>
+        </div>
+
+        <!-- Filtros con indicador deslizante -->
+        <div class="filter-bar-wrap gs-reveal">
+          <div class="filter-tabs glass-pill" role="tablist" aria-label="Filtrar portfolio">
+            <span class="filter-indicator" aria-hidden="true"></span>
+            <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="portfolio.filters.all">Todos</button>
+            <button type="button" class="filter-tab" data-filter="reels" role="tab" aria-selected="false" data-i18n="portfolio.filters.reels">Reels</button>
+            <button type="button" class="filter-tab" data-filter="carousels" role="tab" aria-selected="false" data-i18n="portfolio.filters.carousels">Carruseles</button>
+            <button type="button" class="filter-tab" data-filter="podcasts" role="tab" aria-selected="false" data-i18n="portfolio.filters.podcasts">Podcasts</button>
+            <button type="button" class="filter-tab" data-filter="branding" role="tab" aria-selected="false" data-i18n="portfolio.filters.branding">Identidad de Marca</button>
+            <button type="button" class="filter-tab" data-filter="metaAds" role="tab" aria-selected="false" data-i18n="portfolio.filters.metaAds">Meta Ads</button>
+          </div>
+        </div>
+
+        <!-- Grid poblado dinámicamente desde PORTFOLIO_ITEMS en app.js -->
+        <div class="portfolio-grid" id="portfolio-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ZONA DE PRECIOS / PLANES
+    ========================================================== -->
+    <section id="precios" class="section">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="section-tag mono" data-i18n="pricing.tag">03 / PLANES</span>
+          <h2 class="section-title" data-i18n="pricing.title">Planes escalables según tu ritmo</h2>
+          <p class="section-desc" data-i18n="pricing.subtitle">
+            Elige una base mensual o por proyecto y cárgala con un clic en el armador para personalizarla.
+          </p>
+        </div>
+
+        <!-- Controles animados: Modalidad (la divisa queda bloqueada según el país) -->
+        <div class="pricing-controls gs-reveal">
+          <div class="segmented-control glass-pill" role="group" aria-label="Modalidad de contratación">
+            <span class="segmented-indicator" id="billing-indicator" aria-hidden="true"></span>
+            <button type="button" class="segmented-btn is-active" data-billing="monthly" aria-pressed="true" data-i18n="pricing.toggle.monthly">Mensual</button>
+            <button type="button" class="segmented-btn" data-billing="project" aria-pressed="false" data-i18n="pricing.toggle.project">Por proyecto</button>
+          </div>
+        </div>
+
+        <!-- 3 Tarjetas de Planes -->
+        <div class="pricing-grid" id="pricing-grid">
+          <!-- Plan Starter -->
+          <article class="pricing-card glass-card spotlight-card gs-reveal" data-plan="starter">
+            <div class="pricing-card__head">
+              <span class="mono pricing-tier" data-i18n="pricing.plans.starter.name">Starter</span>
+              <p class="pricing-tagline" data-i18n="pricing.plans.starter.tagline">Para marcas que arrancan con constancia.</p>
+            </div>
+            <div class="pricing-amount">
+              <span class="price-value mono" data-plan-price="starter">$0</span>
+              <span class="price-period" data-plan-period>/ mes</span>
+            </div>
+            <ul class="pricing-features">
+              <li data-i18n="pricing.plans.starter.f1">8 Reels con motion graphics integrados</li>
+              <li data-i18n="pricing.plans.starter.f2">4 Carruseles estratégicos</li>
+              <li data-i18n="pricing.plans.starter.f3">Subtítulos dinámicos y sound design</li>
+              <li data-i18n="pricing.plans.starter.f4">1 ronda de ajustes por pieza</li>
+            </ul>
+            <p class="pricing-note" data-i18n="pricing.plans.starter.note">Ideal para mantener presencia semanal sólida.</p>
+            <button type="button" class="btn btn-glass btn-full select-plan-btn magnetic" data-plan="starter" data-i18n="pricing.cta">
+              Cargar en presupuesto
+            </button>
+          </article>
+
+          <!-- Plan Growth (Recomendado) -->
+          <article class="pricing-card pricing-card--featured glass-card spotlight-card gs-reveal" data-plan="growth">
+            <div class="featured-badge mono" data-i18n="pricing.recommended">RECOMENDADO · 10% OFF</div>
+            <div class="xmas-promo-badge mono" data-i18n="holiday.promoBadge">Promo Fiestas</div>
+            <div class="pricing-card__head">
+              <span class="mono pricing-tier" data-i18n="pricing.plans.growth.name">Growth</span>
+              <p class="pricing-tagline" data-i18n="pricing.plans.growth.tagline">Contenido de alta retención + pauta en Meta Ads.</p>
+            </div>
+            <div class="pricing-amount">
+              <span class="price-value mono" data-plan-price="growth">$0</span>
+              <span class="price-period" data-plan-period>/ mes</span>
+            </div>
+            <ul class="pricing-features">
+              <li data-i18n="pricing.plans.growth.f1">16 Reels + 8 Carruseles estratégicos</li>
+              <li data-i18n="pricing.plans.growth.f2">1 Campaña mensual de Meta Ads</li>
+              <li data-i18n="pricing.plans.growth.f3">Guiones y estrategia + Miniaturas</li>
+              <li data-i18n="pricing.plans.growth.f4">Entrega prioritaria (24–48 h)</li>
+            </ul>
+            <p class="pricing-note" data-i18n="pricing.plans.growth.note">Incluye 10% de descuento por paquete completo.</p>
+            <button type="button" class="btn btn-primary btn-full select-plan-btn magnetic" data-plan="growth" data-i18n="pricing.cta">
+              Cargar en presupuesto
+            </button>
+          </article>
+
+          <!-- Plan Scale -->
+          <article class="pricing-card glass-card spotlight-card gs-reveal" data-plan="scale">
+            <div class="xmas-promo-badge mono" data-i18n="holiday.promoBadge">Promo Fiestas</div>
+            <div class="pricing-card__head">
+              <span class="mono pricing-tier" data-i18n="pricing.plans.scale.name">Scale / Agencia</span>
+              <p class="pricing-tagline" data-i18n="pricing.plans.scale.tagline">Producción multicanal, podcast y pauta incluidos.</p>
+            </div>
+            <div class="pricing-amount">
+              <span class="price-value mono" data-plan-price="scale">$0</span>
+              <span class="price-period" data-plan-period>/ mes</span>
+            </div>
+            <ul class="pricing-features">
+              <li data-i18n="pricing.plans.scale.f1">24 Reels + 12 Carruseles estratégicos</li>
+              <li data-i18n="pricing.plans.scale.f2">4 Episodios de Podcast + 1 Meta Ads</li>
+              <li data-i18n="pricing.plans.scale.f3">Todos los extras incluidos (guiones, portadas, gestión)</li>
+              <li data-i18n="pricing.plans.scale.f4">Entrega prioritaria 24–48 h + 15% OFF</li>
+            </ul>
+            <p class="pricing-note" data-i18n="pricing.plans.scale.note">Incluye 15% de descuento sobre valores individuales.</p>
+            <button type="button" class="btn btn-glass btn-full select-plan-btn magnetic" data-plan="scale" data-i18n="pricing.cta">
+              Cargar en presupuesto
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Separador festivo antes del presupuestador -->
+    <div class="xmas-divider-wrap" aria-hidden="true">
+      <div class="xmas-divider">
+        <span class="xmas-divider__line"></span>
+        <span class="xmas-divider__text mono">
+          <span class="xmas-divider__star">✦</span>
+          <span data-i18n="holiday.divider">Cerramos el año escalando marcas · Cupos abiertos para enero</span>
+          <span class="xmas-divider__star">✦</span>
+        </span>
+        <span class="xmas-divider__line xmas-divider__line--right"></span>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ARMADOR INTERACTIVO DE PRESUPUESTO
+    ========================================================== -->
+    <section id="presupuesto" class="section">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="section-tag mono" data-i18n="quote.tag">04 / ESTIMADOR EN VIVO</span>
+          <h2 class="section-title" data-i18n="quote.title">Arma tu presupuesto a medida</h2>
+          <p class="section-desc" data-i18n="quote.subtitle">
+            Ajusta la cantidad de piezas y extras que necesitas. Calcula al instante y envíanos el detalle por WhatsApp.
+          </p>
+        </div>
+
+        <div class="quote-layout">
+          <!-- Configurador izquierdo -->
+          <div class="quote-builder glass-card gs-reveal">
+            <div class="quote-builder__top">
+              <h3 class="quote-block-title" data-i18n="quote.piecesTitle">1. Selecciona tus piezas y servicios</h3>
+              <span class="region-currency-badge mono" id="builder-currency-badge">USD</span>
+            </div>
+
+            <!-- Piezas con cantidad -->
+            <div class="piece-list">
+              <!-- Reels Esenciales (primero como anzuelo) -->
+              <div class="piece-row" data-piece="reelsLite">
+                <div class="piece-info">
+                  <div class="piece-name-wrap">
+                    <span class="piece-name" data-i18n="quote.items.reelsLite.name">Reels Esenciales</span>
+                    <span class="piece-unit mono" data-unit-price="reelsLite"></span>
+                  </div>
+                  <p class="piece-hint" data-i18n="quote.items.reelsLite.hint">Edición ágil, cortes limpios, subtítulos base y guion incluido.</p>
+                </div>
+                <div class="piece-controls">
+                  <input type="range" class="piece-slider" data-piece="reelsLite" min="0" max="40" value="0" aria-label="Cantidad de Reels Esenciales" />
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" data-action="dec" data-piece="reelsLite" aria-label="Restar reel esencial">−</button>
+                    <span class="stepper-val mono" id="val-reelsLite">0</span>
+                    <button type="button" class="stepper-btn" data-action="inc" data-piece="reelsLite" aria-label="Sumar reel esencial">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Reels Pro / Short-Form -->
+              <div class="piece-row" data-piece="reels">
+                <div class="piece-info">
+                  <div class="piece-name-wrap">
+                    <span class="piece-name" data-i18n="quote.items.reels.name">Reels Pro / Short-Form</span>
+                    <span class="piece-unit mono" data-unit-price="reels"></span>
+                  </div>
+                  <p class="piece-hint" data-i18n="quote.items.reels.hint">Incluye motion graphics, subtítulos dinámicos y sound design.</p>
+                </div>
+                <div class="piece-controls">
+                  <input type="range" class="piece-slider" data-piece="reels" min="0" max="40" value="8" aria-label="Cantidad de Reels Pro" />
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" data-action="dec" data-piece="reels" aria-label="Restar reel pro">−</button>
+                    <span class="stepper-val mono" id="val-reels">8</span>
+                    <button type="button" class="stepper-btn" data-action="inc" data-piece="reels" aria-label="Sumar reel pro">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Carruseles -->
+              <div class="piece-row" data-piece="carousels">
+                <div class="piece-info">
+                  <div class="piece-name-wrap">
+                    <span class="piece-name" data-i18n="quote.items.carousels.name">Carruseles Estratégicos</span>
+                    <span class="piece-unit mono" data-unit-price="carousels"></span>
+                  </div>
+                  <p class="piece-hint" data-i18n="quote.items.carousels.hint">Diseño editorial de hasta 8 slides listos para publicar.</p>
+                </div>
+                <div class="piece-controls">
+                  <input type="range" class="piece-slider" data-piece="carousels" min="0" max="24" value="4" aria-label="Cantidad de Carruseles" />
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" data-action="dec" data-piece="carousels" aria-label="Restar carrusel">−</button>
+                    <span class="stepper-val mono" id="val-carousels">4</span>
+                    <button type="button" class="stepper-btn" data-action="inc" data-piece="carousels" aria-label="Sumar carrusel">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Podcasts -->
+              <div class="piece-row" data-piece="podcasts">
+                <div class="piece-info">
+                  <div class="piece-name-wrap">
+                    <span class="piece-name" data-i18n="quote.items.podcasts.name">Episodios de Podcast</span>
+                    <span class="piece-unit mono" data-unit-price="podcasts"></span>
+                  </div>
+                  <p class="piece-hint" data-i18n="quote.items.podcasts.hint">Edición multicámara, limpieza de audio y masterización.</p>
+                </div>
+                <div class="piece-controls">
+                  <input type="range" class="piece-slider" data-piece="podcasts" min="0" max="12" value="0" aria-label="Cantidad de Podcasts" />
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" data-action="dec" data-piece="podcasts" aria-label="Restar podcast">−</button>
+                    <span class="stepper-val mono" id="val-podcasts">0</span>
+                    <button type="button" class="stepper-btn" data-action="inc" data-piece="podcasts" aria-label="Sumar podcast">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Servicios adicionales y extras (Switches Sí/No) -->
+            <div class="quote-extras">
+              <h3 class="quote-block-title" data-i18n="quote.extrasTitle">2. Servicios adicionales y extras</h3>
+              <div class="extras-grid">
+                <label class="extra-toggle">
+                  <input type="checkbox" data-extra="branding" />
+                  <span class="extra-card">
+                    <span class="extra-top">
+                      <span class="extra-title" data-i18n="quote.extras.branding.name">Identidad de Marca</span>
+                      <span class="extra-switch" aria-hidden="true"></span>
+                    </span>
+                    <span class="extra-price mono" data-extra-price="branding"></span>
+                  </span>
+                </label>
+
+                <label class="extra-toggle">
+                  <input type="checkbox" data-extra="metaAds" />
+                  <span class="extra-card">
+                    <span class="extra-top">
+                      <span class="extra-title" data-i18n="quote.extras.metaAds.name">Campaña Meta Ads</span>
+                      <span class="extra-switch" aria-hidden="true"></span>
+                    </span>
+                    <span class="extra-price mono" data-extra-price="metaAds"></span>
+                  </span>
+                </label>
+
+                <label class="extra-toggle">
+                  <input type="checkbox" data-extra="scripts" />
+                  <span class="extra-card">
+                    <span class="extra-top">
+                      <span class="extra-title" data-i18n="quote.extras.scripts.name">Guiones y estrategia</span>
+                      <span class="extra-switch" aria-hidden="true"></span>
+                    </span>
+                    <span class="extra-price mono" data-extra-price="scripts"></span>
+                  </span>
+                </label>
+
+                <label class="extra-toggle">
+                  <input type="checkbox" data-extra="thumbnails" />
+                  <span class="extra-card">
+                    <span class="extra-top">
+                      <span class="extra-title" data-i18n="quote.extras.thumbnails.name">Miniaturas / Portadas</span>
+                      <span class="extra-switch" aria-hidden="true"></span>
+                    </span>
+                    <span class="extra-price mono" data-extra-price="thumbnails"></span>
+                  </span>
+                </label>
+
+                <label class="extra-toggle">
+                  <input type="checkbox" data-extra="priority" />
+                  <span class="extra-card">
+                    <span class="extra-top">
+                      <span class="extra-title" data-i18n="quote.extras.priority.name">Entrega prioritaria (24–48 h)</span>
+                      <span class="extra-switch" aria-hidden="true"></span>
+                    </span>
+                    <span class="extra-price mono" data-extra-price="priority"></span>
+                  </span>
+                </label>
+
+                <label class="extra-toggle">
+                  <input type="checkbox" data-extra="management" />
+                  <span class="extra-card">
+                    <span class="extra-top">
+                      <span class="extra-title" data-i18n="quote.extras.management.name">Gestión de publicación</span>
+                      <span class="extra-switch" aria-hidden="true"></span>
+                    </span>
+                    <span class="extra-price mono" data-extra-price="management"></span>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel lateral resumen Liquid Glass -->
+          <aside class="quote-summary glass-card spotlight-card gs-reveal" aria-label="Resumen de presupuesto">
+            <div class="quote-summary__head">
+              <div>
+                <span class="mono summary-label" data-i18n="quote.summary.label">TU ESTIMACIÓN</span>
+                <h3 class="summary-title" data-i18n="quote.summary.title">Resumen del paquete</h3>
+              </div>
+              <button type="button" class="btn-reset mono" id="reset-quote-btn" data-i18n="quote.summary.reset">Reiniciar</button>
+            </div>
+
+            <div class="summary-breakdown" id="quote-breakdown"></div>
+
+            <div class="summary-total-box">
+              <div class="summary-total-row">
+                <span data-i18n="quote.summary.totalLabel">Total estimado</span>
+                <span class="summary-currency-tag mono" id="summary-currency-tag">ARS</span>
+              </div>
+              <div class="summary-total-value mono" id="quote-total">$0</div>
+              <p class="summary-disclaimer" data-i18n="quote.summary.disclaimer">
+                Valor de referencia sujeto a volumen y complejidad de edición.
+              </p>
+            </div>
+
+            <div class="summary-actions">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full magnetic" id="whatsapp-quote-btn">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                <span data-i18n="quote.summary.whatsapp">Enviar por WhatsApp</span>
+              </a>
+
+              <button type="button" class="btn btn-glass btn-full" id="copy-quote-btn">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span id="copy-quote-label" data-i18n="quote.summary.copy">Copiar resumen</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROCESO DE TRABAJO
+    ========================================================== -->
+    <section id="proceso" class="section">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="section-tag mono" data-i18n="process.tag">05 / PROCESO</span>
+          <h2 class="section-title" data-i18n="process.title">De material en bruto a sistema que escala</h2>
+          <p class="section-desc" data-i18n="process.subtitle">
+            Flujo ágil y ordenado para que grabes sin fricción y publiques con calidad constante.
+          </p>
+        </div>
+
+        <div class="process-pipeline">
+          <!-- Línea de conexión continua + haz de luz animado -->
+          <div class="pipeline-track" aria-hidden="true">
+            <div class="pipeline-line"></div>
+            <div class="pipeline-pulse"></div>
+          </div>
+
+          <article class="process-step glass-card spotlight-card gs-reveal" data-step="1">
+            <div class="process-step__head">
+              <span class="step-num mono">01</span>
+              <span class="step-node-dot" aria-hidden="true"></span>
+            </div>
+
+            <!-- Micro-animación 01: Escaneo / Radar -->
+            <div class="process-step__viz viz-scan" aria-hidden="true">
+              <div class="viz-scan-grid"></div>
+              <span class="viz-dot viz-dot--1"></span>
+              <span class="viz-dot viz-dot--2"></span>
+              <span class="viz-dot viz-dot--3"></span>
+              <div class="viz-scan-beam"></div>
+            </div>
+
+            <h3 class="step-title" data-i18n="process.steps.s1.title">Diagnóstico</h3>
+            <p class="step-desc" data-i18n="process.steps.s1.desc">
+              Auditamos tu identidad visual, objetivos de marca y puntos de fuga en retención.
+            </p>
+          </article>
+
+          <article class="process-step glass-card spotlight-card gs-reveal" data-step="2">
+            <div class="process-step__head">
+              <span class="step-num mono">02</span>
+              <span class="step-node-dot" aria-hidden="true"></span>
+            </div>
+
+            <!-- Micro-animación 02: Bloques tipo timeline / guion -->
+            <div class="process-step__viz viz-script" aria-hidden="true">
+              <span class="viz-script-bar viz-script-bar--1"></span>
+              <span class="viz-script-bar viz-script-bar--2"></span>
+              <span class="viz-script-bar viz-script-bar--3"></span>
+              <span class="viz-script-bar viz-script-bar--4"></span>
+            </div>
+
+            <h3 class="step-title" data-i18n="process.steps.s2.title">Estrategia y guion</h3>
+            <p class="step-desc" data-i18n="process.steps.s2.desc">
+              Definimos pilares, formatos y ganchos para que cada grabación rinda al máximo.
+            </p>
+          </article>
+
+          <article class="process-step glass-card spotlight-card gs-reveal" data-step="3">
+            <div class="process-step__head">
+              <span class="step-num mono">03</span>
+              <span class="step-node-dot" aria-hidden="true"></span>
+            </div>
+
+            <!-- Micro-animación 03: Ecualizador + playhead -->
+            <div class="process-step__viz viz-edit" aria-hidden="true">
+              <div class="viz-eq">
+                <span class="viz-eq-bar viz-eq-bar--1"></span>
+                <span class="viz-eq-bar viz-eq-bar--2"></span>
+                <span class="viz-eq-bar viz-eq-bar--3"></span>
+                <span class="viz-eq-bar viz-eq-bar--4"></span>
+                <span class="viz-eq-bar viz-eq-bar--5"></span>
+              </div>
+              <div class="viz-clips">
+                <span class="viz-clip viz-clip--a"></span>
+                <span class="viz-clip viz-clip--b"></span>
+                <span class="viz-clip viz-clip--c"></span>
+                <span class="viz-playhead"></span>
+              </div>
+            </div>
+
+            <h3 class="step-title" data-i18n="process.steps.s3.title">Producción y edición</h3>
+            <p class="step-desc" data-i18n="process.steps.s3.desc">
+              Editamos con ritmo líquido, motion graphics integrados, diseño gráfico y limpieza sonora.
+            </p>
+          </article>
+
+          <article class="process-step glass-card spotlight-card gs-reveal" data-step="4">
+            <div class="process-step__head">
+              <span class="step-num mono step-num--accent">04</span>
+              <span class="step-node-dot step-node-dot--accent" aria-hidden="true"></span>
+            </div>
+
+            <!-- Micro-animación 04: Curva de crecimiento ascendente SVG -->
+            <div class="process-step__viz viz-scale" aria-hidden="true">
+              <svg viewBox="0 0 180 56" fill="none" class="viz-scale-svg">
+                <defs>
+                  <linearGradient id="scaleLineGrad" x1="12" y1="46" x2="168" y2="10" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#9d4eff"/>
+                    <stop offset="100%" stop-color="#facc15"/>
+                  </linearGradient>
+                </defs>
+                <rect x="18" y="38" width="14" height="12" rx="3" class="viz-bar viz-bar--1"/>
+                <rect x="52" y="31" width="14" height="19" rx="3" class="viz-bar viz-bar--2"/>
+                <rect x="86" y="23" width="14" height="27" rx="3" class="viz-bar viz-bar--3"/>
+                <rect x="120" y="15" width="14" height="35" rx="3" class="viz-bar viz-bar--4"/>
+                <rect x="154" y="8" width="14" height="42" rx="3" class="viz-bar viz-bar--5"/>
+                <path d="M16 42 C50 38, 80 28, 114 19 C136 13, 152 10, 166 7" stroke="url(#scaleLineGrad)" stroke-width="2.4" stroke-linecap="round" class="viz-curve"/>
+                <circle cx="166" cy="7" r="3.5" fill="#facc15" class="viz-curve-tip"/>
+              </svg>
+            </div>
+
+            <h3 class="step-title" data-i18n="process.steps.s4.title">Entrega y escala</h3>
+            <p class="step-desc" data-i18n="process.steps.s4.desc">
+              Recibes piezas listas para publicar, optimizamos campañas y escalamos el volumen.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PREGUNTAS FRECUENTES (ACORDEÓN)
+    ========================================================== -->
+    <section id="faq" class="section section--compact">
+      <div class="container container--narrow">
+        <div class="section-header gs-reveal">
+          <span class="section-tag mono" data-i18n="faq.tag">06 / FAQ</span>
+          <h2 class="section-title" data-i18n="faq.title">Dudas frecuentes</h2>
+        </div>
+
+        <div class="faq-list gs-reveal">
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq.items.q1.q">¿Cómo enviamos el material crudo y en cuánto tiempo entregan?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner" data-i18n="faq.items.q1.a">
+                Trabajamos con carpetas compartidas en Drive o Frame.io. Las entregas estándar toman entre 48 y 72 horas hábiles por lote, y 24–48 horas con el extra prioritario.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq.items.q2.q">¿Los planes incluyen rondas de correcciones?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner" data-i18n="faq.items.q2.a">
+                Sí. Todos los paquetes incluyen rondas de ajustes centralizadas para pulir ritmo, textos o color sin idas y vueltas eternas.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq.items.q3.q">¿Puedo combinar formatos y servicios distintos en un mismo mes?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner" data-i18n="faq.items.q3.a">
+                Totalmente. El armador de presupuesto está pensado para que mezcles Reels, Carruseles, Podcasts, Identidad de Marca y Meta Ads a tu medida.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq.items.q4.q">¿Cómo se realizan los pagos en ARS o USD?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner" data-i18n="faq.items.q4.a">
+                Aceptamos transferencia bancaria en ARS y pagos internacionales en USD (transferencia, cripto estable o plataformas compatibles). Se reserva agenda con el 50% inicial.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       VISTA INTERNA DE GALERÍA POR CATEGORÍA (SPA #trabajo/<cat>)
+  ========================================================== -->
+  <section id="category-view" class="category-view" aria-hidden="true" hidden>
+    <div class="container">
+      <!-- Barra superior Liquid Glass -->
+      <div class="category-topbar glass-card spotlight-card">
+        <button type="button" class="btn btn-glass btn-sm category-back-btn" id="category-back-btn">
+          <span aria-hidden="true">←</span>
+          <span data-i18n="portfolio.view.backBtn">Volver al inicio</span>
+        </button>
+
+        <div class="category-tabs-scroll">
+          <div class="category-tabs glass-pill" role="tablist" aria-label="Categorías de trabajo">
+            <span class="category-tabs-indicator" aria-hidden="true"></span>
+            <button type="button" class="category-tab is-active" data-category-tab="reels" role="tab" aria-selected="true" data-i18n="portfolio.view.categories.reels.tab">Reels</button>
+            <button type="button" class="category-tab" data-category-tab="carousels" role="tab" aria-selected="false" data-i18n="portfolio.view.categories.carousels.tab">Carruseles</button>
+            <button type="button" class="category-tab" data-category-tab="podcasts" role="tab" aria-selected="false" data-i18n="portfolio.view.categories.podcasts.tab">Podcasts</button>
+            <button type="button" class="category-tab" data-category-tab="branding" role="tab" aria-selected="false" data-i18n="portfolio.view.categories.branding.tab">Identidad de Marca</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-sm magnetic category-quote-btn" id="category-quote-btn" data-i18n="portfolio.view.quoteBtn">
+          Armar presupuesto
+        </button>
+      </div>
+
+      <!-- Cabecera de la categoría activa -->
+      <header class="category-view__header">
+        <div class="category-view__eyebrow">
+          <span class="section-tag mono" id="category-view-tag">02 / GALERÍA · REELS</span>
+          <span class="category-count-pill mono" id="category-view-count">3 piezas</span>
+        </div>
+        <h1 class="category-view__title" id="category-view-title">Reels &amp; Short-Form</h1>
+        <p class="category-view__subtitle" id="category-view-subtitle"></p>
+      </header>
+
+      <!-- Grilla adaptativa según formato (9:16, 4:5, 16:9, 16:10) -->
+      <div class="category-gallery" id="category-gallery" data-category="reels" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER MINIMALISTA
+  ========================================================== -->
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="footer-card glass-card">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#hero" class="brand">
+              <span class="brand-mark" aria-hidden="true">
+                <img src="assets/logotipo.svg" alt="" width="28" height="25" loading="lazy" />
+              </span>
+              <span class="brand-name">CLAVE</span>
+            </a>
+            <p class="footer-tagline" data-i18n="footer.tagline">
+              Dirección visual, edición de video, identidad de marca y sistemas de contenido para marcas que buscan destacar.
+            </p>
+          </div>
+
+          <div class="footer-cols">
+            <div class="footer-col">
+              <span class="footer-heading mono" data-i18n="footer.navHeading">NAVEGACIÓN</span>
+              <ul class="footer-links">
+                <li><a href="#servicios" data-i18n="nav.services">Servicios</a></li>
+                <li><a href="#trabajo" data-i18n="nav.work">Trabajo</a></li>
+                <li><a href="#precios" data-i18n="nav.pricing">Precios</a></li>
+                <li><a href="#presupuesto" data-i18n="nav.quote">Presupuesto</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <span class="footer-heading mono" data-i18n="footer.socialHeading">REDES</span>
+              <ul class="footer-links" id="footer-social-links">
+                <li><a href="#" data-social="instagram" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                <!--
+                <li><a href="#" data-social="tiktok" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+                <li><a href="#" data-social="youtube" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+                <li><a href="#" data-social="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                -->
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <span class="footer-heading mono" data-i18n="footer.contactHeading">CONTACTO</span>
+              <div class="footer-contact-actions">
+                <a href="#" id="footer-whatsapp-link" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm magnetic" data-i18n="footer.whatsapp">
+                  Escribir por WhatsApp
+                </a>
+                <a href="mailto:agenciacreativaclave@gmail.com" id="footer-email-link" class="footer-email mono">
+                  agenciacreativaclave@gmail.com
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span class="mono footer-copy" data-i18n="footer.copy">© 2026 CLAVE Creative Studio. Todos los derechos reservados.</span>
+          <div class="footer-bottom-right">
+            <button type="button" class="footer-region-btn mono" id="change-country-btn" data-i18n="footer.changeCountry">Cambiar país</button>
+            <span class="mono footer-made" data-i18n="footer.badge">Liquid Minimalism · 60fps</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL DE PORTFOLIO (LIQUID GLASS)
+  ========================================================== -->
+  <div class="modal-backdrop" id="portfolio-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel glass-card" id="modal-panel" data-aspect="landscape">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Cerrar detalle">✕</button>
+      <div class="modal-media" id="modal-media"></div>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span class="pill-tag mono" id="modal-category">REELS</span>
+          <span class="mono modal-duration" id="modal-duration">00:45</span>
+          <span class="mono modal-client" id="modal-client" hidden></span>
+        </div>
+        <h3 class="modal-title" id="modal-title">Título del proyecto</h3>
+        <p class="modal-desc" id="modal-desc"></p>
+        <div class="modal-tags" id="modal-tags"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary magnetic" id="modal-quote-btn" data-i18n="portfolio.modalCta">
+            Cotizar este formato
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

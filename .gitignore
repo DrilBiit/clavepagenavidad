@@ -1,0 +1,12 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / entorno
+.vscode/
+.idea/
+*.log
+
+# Videos locales pesados (el sitio ya los carga desde Cloudflare R2)
+assets/portfolio/reels/*.mp4

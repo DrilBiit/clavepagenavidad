@@ -1,0 +1,414 @@
+/* =========================================================
+   CLAVE — EDICIÓN ESPECIAL DE FIESTAS (navidad.css)
+   Capa adicional de estilos festivos cargada después de styles.css
+   No modifica la lógica ni los precios del sitio.
+========================================================= */
+
+/* ---------------------------------------------------------
+   1) Árbol geométrico wireframe más visible y reposicionado
+      (La estrella de la punta queda libre debajo del badge
+       "EDICIÓN ESPECIAL DE FIESTAS")
+--------------------------------------------------------- */
+.hero-xmas-tree {
+  width: clamp(350px, 47vw, 560px);
+  top: 57%;
+  left: 50%;
+  transform: translate3d(-50%, -44%, 0);
+  opacity: 0.94;
+  filter:
+    drop-shadow(0 0 26px rgba(255, 200, 0, 0.24))
+    drop-shadow(0 0 58px rgba(157, 78, 221, 0.16));
+  animation: xmasTreeBreatheEnhanced 7s ease-in-out infinite;
+}
+
+@keyframes xmasTreeBreatheEnhanced {
+  0%, 100% {
+    opacity: 0.86;
+    transform: translate3d(-50%, -44%, 0) scale(1);
+    filter:
+      drop-shadow(0 0 22px rgba(255, 200, 0, 0.22))
+      drop-shadow(0 0 48px rgba(157, 78, 221, 0.14));
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(-50%, -45%, 0) scale(1.02);
+    filter:
+      drop-shadow(0 0 38px rgba(255, 200, 0, 0.36))
+      drop-shadow(0 0 72px rgba(157, 78, 221, 0.24));
+  }
+}
+
+/* Asegurar que la estrella superior tenga brillo nítido */
+.hero-xmas-star {
+  filter: drop-shadow(0 0 12px rgba(255, 200, 0, 0.8));
+}
+
+/* ---------------------------------------------------------
+   2) Navbar con hilo de luz dorada inferior y estrella en logo
+--------------------------------------------------------- */
+.theme-navidad .navbar {
+  position: relative;
+  overflow: visible;
+}
+
+.theme-navidad .navbar::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: -1px;
+  height: 1px;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(229, 193, 88, 0) 0%,
+    rgba(229, 193, 88, 0.38) 22%,
+    rgba(255, 200, 0, 0.68) 50%,
+    rgba(229, 193, 88, 0.38) 78%,
+    rgba(229, 193, 88, 0) 100%
+  );
+  box-shadow: 0 0 10px rgba(255, 200, 0, 0.26);
+}
+
+.theme-navidad .brand-mark {
+  position: relative;
+  overflow: visible;
+}
+
+.brand-xmas-star {
+  position: absolute;
+  top: -6px;
+  right: -7px;
+  width: 13px;
+  height: 13px;
+  color: #FFC800;
+  pointer-events: none;
+  filter: drop-shadow(0 0 7px rgba(255, 200, 0, 0.85));
+  animation: xmasLogoStarTwinkle 3.8s ease-in-out infinite;
+}
+
+@keyframes xmasLogoStarTwinkle {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(0.92) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12) rotate(12deg);
+  }
+}
+
+/* ---------------------------------------------------------
+   3) Luces bokeh cálidas en las esquinas superiores del Hero
+--------------------------------------------------------- */
+.hero-bokeh-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-bokeh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(18px);
+  will-change: opacity, transform;
+  animation: xmasBokehPulse 9s ease-in-out infinite;
+}
+
+.hero-bokeh--1 {
+  width: 120px;
+  height: 120px;
+  top: 4%;
+  left: 4%;
+  background: radial-gradient(circle, rgba(255, 200, 0, 0.32) 0%, rgba(229, 193, 88, 0.1) 50%, transparent 72%);
+  animation-duration: 9.5s;
+}
+
+.hero-bokeh--2 {
+  width: 72px;
+  height: 72px;
+  top: 14%;
+  left: 11%;
+  background: radial-gradient(circle, rgba(255, 232, 160, 0.28) 0%, rgba(229, 193, 88, 0.08) 52%, transparent 74%);
+  animation-duration: 11.5s;
+  animation-delay: -2.4s;
+}
+
+.hero-bokeh--3 {
+  width: 96px;
+  height: 96px;
+  top: 3%;
+  left: 19%;
+  background: radial-gradient(circle, rgba(157, 78, 221, 0.28) 0%, rgba(255, 200, 0, 0.09) 48%, transparent 74%);
+  animation-duration: 12.8s;
+  animation-delay: -4.2s;
+}
+
+.hero-bokeh--4 {
+  width: 130px;
+  height: 130px;
+  top: 5%;
+  right: 4%;
+  background: radial-gradient(circle, rgba(255, 200, 0, 0.3) 0%, rgba(229, 193, 88, 0.1) 50%, transparent 74%);
+  animation-duration: 10.6s;
+  animation-delay: -1.8s;
+}
+
+.hero-bokeh--5 {
+  width: 78px;
+  height: 78px;
+  top: 15%;
+  right: 12%;
+  background: radial-gradient(circle, rgba(255, 235, 172, 0.28) 0%, rgba(229, 193, 88, 0.08) 52%, transparent 74%);
+  animation-duration: 12.2s;
+  animation-delay: -5.1s;
+}
+
+.hero-bokeh--6 {
+  width: 92px;
+  height: 92px;
+  top: 2%;
+  right: 20%;
+  background: radial-gradient(circle, rgba(157, 78, 221, 0.26) 0%, rgba(255, 200, 0, 0.1) 48%, transparent 72%);
+  animation-duration: 13.4s;
+  animation-delay: -3.6s;
+}
+
+@keyframes xmasBokehPulse {
+  0%, 100% {
+    opacity: 0.38;
+    transform: scale(0.92) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.1) translate3d(0, -6px, 0);
+  }
+}
+
+/* ---------------------------------------------------------
+   4) Micro-interacción shimmer líquido diagonal en botones CTA
+      ("Armar presupuesto" y "Ver planes")
+--------------------------------------------------------- */
+.hero-ctas .btn,
+.navbar .nav-cta-gold {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-ctas .btn::after,
+.navbar .nav-cta-gold::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -65%;
+  width: 48%;
+  height: 180%;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 245, 204, 0.18) 38%,
+    rgba(255, 255, 255, 0.58) 50%,
+    rgba(255, 220, 120, 0.22) 62%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-22deg) translate3d(0, 0, 0);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+}
+
+.hero-ctas .btn-glass::after {
+  background: linear-gradient(
+    115deg,
+    rgba(255, 200, 0, 0) 0%,
+    rgba(255, 200, 0, 0.16) 40%,
+    rgba(255, 243, 196, 0.44) 50%,
+    rgba(229, 193, 88, 0.16) 62%,
+    rgba(255, 200, 0, 0) 100%
+  );
+}
+
+.hero-ctas .btn:hover::after,
+.navbar .nav-cta-gold:hover::after {
+  animation: xmasButtonShimmer 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes xmasButtonShimmer {
+  0% {
+    opacity: 0;
+    transform: skewX(-22deg) translate3d(-40%, 0, 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: skewX(-22deg) translate3d(420%, 0, 0);
+  }
+}
+
+/* Chispas doradas disparadas por JS al hacer :hover en los CTAs */
+.xmas-hover-spark {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF7D6 0%, #FFC800 55%, rgba(255, 200, 0, 0) 100%);
+  box-shadow: 0 0 8px rgba(255, 200, 0, 0.8);
+  transform: translate(-50%, -50%) scale(1);
+  animation: xmasSparkBurst 640ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.xmas-hover-spark--star {
+  width: 10px;
+  height: 10px;
+  border-radius: 0;
+  background: #FFC800;
+  clip-path: polygon(
+    50% 0%, 62% 38%, 100% 50%, 62% 62%,
+    50% 100%, 38% 62%, 0% 50%, 38% 38%
+  );
+  box-shadow: 0 0 10px rgba(255, 200, 0, 0.9);
+}
+
+@keyframes xmasSparkBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -24px))) scale(0.2);
+  }
+}
+
+/* ---------------------------------------------------------
+   5) Badge visual "Promo Fiestas" en descuentos 10% y 15%
+--------------------------------------------------------- */
+.xmas-promo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FFE9A3;
+  background: linear-gradient(135deg, rgba(255, 200, 0, 0.16) 0%, rgba(157, 78, 221, 0.18) 100%);
+  border: 1px solid rgba(229, 193, 88, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 204, 0.2),
+    0 0 14px rgba(255, 200, 0, 0.14);
+}
+
+.xmas-promo-badge::before {
+  content: "✦";
+  font-size: 0.72rem;
+  color: #FFC800;
+  line-height: 1;
+}
+
+/* ---------------------------------------------------------
+   6) Separador festivo antes del presupuestador
+--------------------------------------------------------- */
+.xmas-divider-wrap {
+  padding: 12px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.xmas-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.xmas-divider__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(229, 193, 88, 0) 0%,
+    rgba(229, 193, 88, 0.45) 55%,
+    rgba(255, 200, 0, 0.7) 100%
+  );
+  box-shadow: 0 0 8px rgba(255, 200, 0, 0.18);
+}
+
+.xmas-divider__line--right {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 200, 0, 0.7) 0%,
+    rgba(229, 193, 88, 0.45) 45%,
+    rgba(229, 193, 88, 0) 100%
+  );
+}
+
+.xmas-divider__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(248, 227, 154, 0.88);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.xmas-divider__star {
+  color: #FFC800;
+  font-size: 0.78rem;
+  filter: drop-shadow(0 0 6px rgba(255, 200, 0, 0.65));
+}
+
+/* ---------------------------------------------------------
+   Responsive & Reduced Motion
+--------------------------------------------------------- */
+@media (max-width: 768px) {
+  .hero-xmas-tree {
+    width: clamp(290px, 84vw, 410px);
+    top: 59%;
+    opacity: 0.74;
+  }
+
+  .hero-bokeh--3,
+  .hero-bokeh--6 {
+    display: none;
+  }
+
+  .xmas-divider {
+    gap: 10px;
+  }
+
+  .xmas-divider__text {
+    white-space: normal;
+    font-size: 0.68rem;
+    line-height: 1.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-xmas-tree,
+  .brand-xmas-star,
+  .hero-bokeh,
+  .hero-ctas .btn::after,
+  .navbar .nav-cta-gold::after,
+  .xmas-hover-spark {
+    animation: none !important;
+  }
+}
